@@ -21,7 +21,7 @@ de solo recepción basado en DVB-T.
 
 ## Instalación (Windows, Python 3.11)
 ```powershell
-git clone https://github.com/TU_USUARIO/plataforma-vigilancia.git
+git clone https://github.com/ManuelPaniaguaHijas/plataforma-vigilancia.git
 cd plataforma-vigilancia
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
