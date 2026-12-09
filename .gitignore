@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Proyecto plataforma-vigilancia ---
+# Datos: nunca a git (van en DATA_DIR)
+data/
+*.parquet
+*.json.gz
+*.csv
+*.zip
+*.tar
+# Secretos
+.env
+# VS Code
+.vscode/
