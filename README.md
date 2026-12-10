@@ -37,7 +37,8 @@ python src/inspeccionar_trazas.py --dia 2026-12-08 -n 10 --md docs/ejemplos_traz
 python src/calidad_gps.py --dia 2026-12-08 --md docs/calidad_gps_2026-12-08.md          # 1.1.4
 python -m pytest -q                                    # tests
 ```
-Documentación: [formato de las trazas](docs/formato_trazas.md) ·
+Documentación: [datos: fuente, licencia y criterio](docs/datos.md) ·
+[formato de las trazas](docs/formato_trazas.md) ·
 [calidad GPS: NIC, NACp, SIL](docs/calidad_gps.md).
 
 ## Estructura
@@ -50,4 +51,5 @@ data/       datos locales (fuera de git, ruta en DATA_DIR)
 ```
 
 ## Licencia
-MIT
+Código: MIT. Datos ADS-B: © colaboradores de [adsb.lol](https://www.adsb.lol/),
+con licencia [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (ver [docs/datos.md](docs/datos.md)).
