@@ -97,7 +97,20 @@ class Resumen:
 
 
 def pct(a: int, b: int) -> str:
-    return f"{100 * a / b:.1f} %" if b else "-"
+    """Porcentaje con 1 decimal; los valores pequeños no se redondean a 0 ni a 100."""
+    if not b:
+        return "-"
+    v = 100 * a / b
+    if 0 < v < 0.1:
+        return "<0.1 %"
+    if 99.9 < v < 100:
+        return ">99.9 %"
+    return f"{v:.1f} %"
+
+
+def orden(v) -> tuple:
+    """Ordena números como números (8 < 10) y deja los textos detrás."""
+    return (0, v, "") if isinstance(v, (int, float)) else (1, 0, str(v))
 
 
 def corto(v, n: int = 40) -> str:
@@ -179,7 +192,7 @@ def a_markdown(res: Resumen, muestra: list[tuple[Path, dict]], dia: Path,
     L += ["", "## Campos de calidad GPS / integridad (dentro de detalles)", "",
           "| campo | valores (nº de objetos) |", "|---|---|"]
     for c in CALIDAD:
-        vals = ", ".join(f"{k}: {v}" for k, v in sorted(res.calidad[c].items(), key=lambda x: str(x[0])))
+        vals = ", ".join(f"{k}: {v}" for k, v in sorted(res.calidad[c].items(), key=lambda x: orden(x[0])))
         L.append(f"| {c} | {vals or '— no aparece —'} |")
     if res.ejemplo_detalles:
         fila = list(res.ejemplo_detalles)
@@ -222,13 +235,13 @@ def main() -> None:
     print(f"  filas con detalles: {res.con_detalles}; claves: "
           f"{sorted(res.claves_detalles)}")
     for c in CALIDAD:
-        print(f"  {c:<9} {dict(res.calidad[c])}")
+        print(f"  {c:<9} {dict(sorted(res.calidad[c].items(), key=lambda x: orden(x[0])))}")
 
     if args.md:
         destino = args.md if args.md.is_absolute() else RAIZ / args.md
         destino.write_text(a_markdown(res, muestra, dia, args.semilla, len(rutas)),
                            encoding="utf-8")
-        print(f"\nEscrito {destino.relative_to(RAIZ)}")
+        print(f"\nEscrito {destino}")
 
 
 if __name__ == "__main__":

@@ -70,9 +70,9 @@ Intervalo entre puntos consecutivos: mediana 5.2 s, p90 19.7 s, máx 30178 s.
 
 | fuente | filas | % |
 |---|---|---|
-| adsb_icao | 12365 | 100.0 % |
-| adsb_icao_nt | 2 | 0.0 % |
-| tisb_icao | 1 | 0.0 % |
+| adsb_icao | 12365 | >99.9 % |
+| adsb_icao_nt | 2 | <0.1 % |
+| tisb_icao | 1 | <0.1 % |
 
 ## Objeto de detalles (posición 8)
 
@@ -124,8 +124,8 @@ Aparece en 3092 filas (25.0 %). Claves y % de esos objetos que las traen:
 |---|---|
 | version | 0: 699, 2: 2393 |
 | nic | 0: 5, 7: 1, 8: 2835, 9: 251 |
-| rc | 0: 4, 186: 2836, 371: 1, 75: 251 |
-| nac_p | 0: 1, 10: 1776, 8: 701, 9: 591 |
+| rc | 0: 4, 75: 251, 186: 2836, 371: 1 |
+| nac_p | 0: 1, 8: 701, 9: 591, 10: 1776 |
 | nac_v | 1: 604, 2: 2431 |
 | sil | 2: 700, 3: 2369 |
 | sil_type | perhour: 2426, unknown: 666 |

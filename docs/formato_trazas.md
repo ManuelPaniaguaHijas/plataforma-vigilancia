@@ -88,3 +88,16 @@ Ejemplo (sintético, mismo formato):
 **Por qué importa:** una caída simultánea de `nic`/`nac_p` (a 0 o valores bajos) en muchas
 aeronaves de la misma zona es la señal típica de interferencia GNSS (jamming/spoofing).
 Ese es el indicador que se usará en las siguientes subfases.
+
+## Qué muestran los datos reales (2026-12-08, 10 trazas, 12 368 filas)
+
+Detalle completo en [ejemplos_trazas.md](ejemplos_trazas.md).
+
+- Todas las filas tienen 14 posiciones (ficheros posteriores a 2022). `desfase`, `lat` y `lon` nunca son nulos.
+- La altitud es `"ground"` en el 5 % de las filas: hay que separarla antes de hacer cálculos numéricos.
+- Puntos cada ~5 s de mediana (p90 ≈ 20 s). Los huecos de horas son pausas entre vuelos.
+- `detalles` aparece solo en el **25 %** de las filas. La calidad GPS de los demás puntos es la del último objeto recibido.
+- El **22 %** de los objetos `detalles` es de ADS-B **versión 0**; en esos casos `sil_type` es `unknown` y NIC/NACp no se pueden comparar con v2.
+- La calidad es buena casi siempre: `nac_p` 8–10 y `nic` 8 (rc = 186 m). Los valores 0 son raros, y son precisamente los que interesan.
+- Fuente: prácticamente todo es `adsb_icao`. En esta muestra no aparece `mlat`, pero hay que filtrarla en los análisis de calidad GPS.
+- Flags: `posicion_vieja` 2,4 % (suele aparecer al principio de un tramo), `vrate_geometrica` 18,5 %, `alt_geometrica` 0 %.
