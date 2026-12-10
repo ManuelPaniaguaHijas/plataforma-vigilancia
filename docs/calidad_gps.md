@@ -80,12 +80,16 @@ Por eso en los datos aparecen exactamente esos valores de `rc` y no otros.
 ## Jamming y spoofing: qué se ve en NIC y NACp
 
 - **Jamming** (ruido que tapa la señal GNSS): el receptor pierde satélites, NACp y NIC bajan,
-  muchas veces hasta 0. Algunos aviones dejan de emitir posición y solo se ven por mlat. Es lo
-  que mide este indicador.
-- **Spoofing** (señal GNSS falsa): el receptor puede creérsela y seguir anunciando NIC 8 y NACp 10
-  con una posición falsa. **NIC/NACp no bastan para detectarlo**; hará falta comparar con mlat,
-  con la altitud barométrica frente a la geométrica o buscar saltos de posición imposibles
-  (subfases siguientes).
+  muchas veces hasta 0. Algunos aviones dejan de emitir posición y solo se ven por mlat.
+- **Spoofing** (señal GNSS falsa): depende de si el receptor lo nota.
+  - **Si lo nota** (saltos de posición o de reloj, satélites incoherentes que RAIM detecta),
+    NIC y NACp también bajan, a menudo hasta 0, y **se confunde con jamming**.
+  - **Si no lo nota** (la señal falsa se superpone poco a poco a la real), sigue anunciando
+    NIC 8 y NACp 10 con una posición falsa y **NIC/NACp no ven nada**.
+- Conclusión: este indicador mide que el GNSS está **perturbado**, no qué tipo de ataque es.
+  Para distinguirlos harán falta pruebas que no dependan de lo que el avión dice de sí mismo:
+  comparar con mlat, la altitud barométrica frente a la geométrica, saltos de posición
+  imposibles o muchos aviones en el mismo punto falso (subfases siguientes).
 
 ## Qué muestran los datos (2026-12-08, día completo, 73 078 trazas)
 

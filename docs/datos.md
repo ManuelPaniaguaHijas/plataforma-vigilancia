@@ -90,9 +90,13 @@ Explicación completa y tablas de valores en [calidad_gps.md](calidad_gps.md).
 | `sil` | probabilidad de salirse de `rc` sin aviso | 3 | **no**: es fijo de la instalación |
 | `version` | versión ADS-B (0, 1, 2) | 2 | filtro: en v0 NIC/NACp son aproximados |
 
-**Limitación clave:** NIC y NACp detectan el **jamming** (el receptor pierde satélites y lo
-dice), pero no el **spoofing**: un receptor engañado puede anunciar NIC 8 y NACp 10 con una
-posición falsa. Para eso harán falta otros indicadores (pendiente).
+**Limitación clave:** NIC y NACp indican que el GNSS del avión está **perturbado**, pero no
+distinguen **jamming** de **spoofing**. Con jamming el receptor pierde satélites y lo anuncia
+(NIC/NACp bajan). Con spoofing depende: si el receptor nota la señal falsa, NIC/NACp también
+bajan y se confunde con jamming; si no la nota, sigue anunciando NIC 8 y NACp 10 con una
+posición falsa y el indicador no ve nada. Para separar ambos casos harán falta indicadores
+que no dependan de lo que el avión dice de sí mismo: posición ADS-B frente a mlat, altitud
+geométrica frente a barométrica y saltos de posición imposibles (pendiente).
 
 ## 6. Criterio de degradación
 
