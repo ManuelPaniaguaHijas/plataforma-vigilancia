@@ -88,6 +88,7 @@ Ejemplo (sintético, mismo formato):
 **Por qué importa:** una caída simultánea de `nic`/`nac_p` (a 0 o valores bajos) en muchas
 aeronaves de la misma zona es la señal típica de interferencia GNSS (jamming/spoofing).
 Ese es el indicador que se usará en las siguientes subfases.
+Explicación completa, umbrales y comparación España/Báltico en [calidad_gps.md](calidad_gps.md) (paso 1.1.4).
 
 ## Qué muestran los datos reales (2026-12-08, 10 trazas, 12 368 filas)
 
